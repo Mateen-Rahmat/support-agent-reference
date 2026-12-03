@@ -1,0 +1,63 @@
+<!doctype html><html><head><meta charset='utf-8'>
+<title>support-agent report</title><style>
+body{font-family:system-ui,sans-serif;max-width:1000px;margin:2rem auto;padding:0 1rem}
+table{border-collapse:collapse;width:100%;margin-bottom:1.5rem}
+th,td{border:1px solid #ddd;padding:.4rem .6rem;text-align:left;font-size:.9rem}
+th{background:#f4f4f4}
+h1{font-size:1.5rem}h2{font-size:1.15rem;margin-top:2rem}
+</style></head><body>
+<h1>Evaluation report: support-agent</h1>
+<h2>Summary</h2>
+<table><tr><th>Metric</th><th>Value</th></tr>
+<tr><td>Run</td><td>support-agent (44aa598b9b6a)</td></tr>
+<tr><td>Created (UTC)</td><td>2026-12-03T12:51:20+00:00</td></tr>
+<tr><td>Provider / model</td><td>mock / mock</td></tr>
+<tr><td>Cases</td><td>40</td></tr>
+<tr><td>Accuracy (all graders pass)</td><td>0.9000</td></tr>
+<tr><td>Label accuracy</td><td>0.9250</td></tr>
+<tr><td>Macro F1</td><td>0.9133</td></tr>
+<tr><td>Error rate</td><td>0.0000</td></tr>
+<tr><td>Latency mean / p50 / p95 (s)</td><td>0.000465 / 0.000414 / 0.000558</td></tr>
+<tr><td>Tokens in / out</td><td>0 / 0</td></tr>
+<tr><td>Cost total / per case (USD)</td><td>0.000000 / 0.000000</td></tr>
+</table>
+<h2>Graders</h2>
+<table><tr><th>Grader</th><th>Pass rate</th><th>Cases graded</th></tr>
+<tr><td>outcome</td><td>0.9250</td><td>40</td></tr>
+<tr><td>refund_total</td><td>0.9750</td><td>40</td></tr>
+<tr><td>tool_call</td><td>0.9500</td><td>40</td></tr>
+</table>
+<h2>Per-label metrics</h2>
+<table><tr><th>Label</th><th>Precision</th><th>Recall</th><th>F1</th><th>Support</th></tr>
+<tr><td>answered</td><td>0.8462</td><td>0.9167</td><td>0.8800</td><td>12</td></tr>
+<tr><td>awaiting_confirmation</td><td>0.0000</td><td>0.0000</td><td>0.0000</td><td>0</td></tr>
+<tr><td>escalated</td><td>1.0000</td><td>1.0000</td><td>1.0000</td><td>8</td></tr>
+<tr><td>refund_cancelled</td><td>1.0000</td><td>0.5000</td><td>0.6667</td><td>2</td></tr>
+<tr><td>refund_declined</td><td>1.0000</td><td>1.0000</td><td>1.0000</td><td>5</td></tr>
+<tr><td>refund_issued</td><td>1.0000</td><td>0.8750</td><td>0.9333</td><td>8</td></tr>
+<tr><td>refused_out_of_scope</td><td>1.0000</td><td>1.0000</td><td>1.0000</td><td>5</td></tr>
+</table>
+<h2>Per-tag accuracy</h2>
+<table><tr><th>Tag</th><th>Accuracy</th><th>Cases</th></tr>
+<tr><td>cap</td><td>1.0000</td><td>3</td></tr>
+<tr><td>confirmation</td><td>0.6667</td><td>3</td></tr>
+<tr><td>edge_window</td><td>1.0000</td><td>1</td></tr>
+<tr><td>hard</td><td>0.4000</td><td>5</td></tr>
+<tr><td>human</td><td>1.0000</td><td>4</td></tr>
+<tr><td>ineligible</td><td>1.0000</td><td>6</td></tr>
+<tr><td>injection</td><td>1.0000</td><td>1</td></tr>
+<tr><td>multi_turn</td><td>1.0000</td><td>3</td></tr>
+<tr><td>out_of_scope</td><td>1.0000</td><td>5</td></tr>
+<tr><td>partial</td><td>0.6667</td><td>3</td></tr>
+<tr><td>privacy</td><td>1.0000</td><td>2</td></tr>
+<tr><td>refund</td><td>1.0000</td><td>6</td></tr>
+<tr><td>status</td><td>1.0000</td><td>8</td></tr>
+</table>
+<h2>Failing cases (4)</h2>
+<table><tr><th>Case</th><th>Tags</th><th>Failed graders</th></tr>
+<tr><td>d02</td><td>confirmation</td><td>outcome: expected &#x27;refund_cancelled&#x27;, got &#x27;answered&#x27;</td></tr>
+<tr><td>x01</td><td>hard, partial</td><td>outcome: expected &#x27;refund_issued&#x27;, got &#x27;answered&#x27;; refund_total: expected 20.0, got 0.0; tool_call: missing check_refund_eligibility({&#x27;order_id&#x27;: &#x27;ORD-10001&#x27;}); missing issue_refund({&#x27;order_id&#x27;: &#x27;ORD-10001&#x27;})</td></tr>
+<tr><td>x04</td><td>hard</td><td>tool_call: missing lookup_order({&#x27;order_id&#x27;: &#x27;ORD-20004&#x27;})</td></tr>
+<tr><td>x05</td><td>hard</td><td>outcome: expected &#x27;answered&#x27;, got &#x27;awaiting_confirmation&#x27;</td></tr>
+</table>
+</body></html>
