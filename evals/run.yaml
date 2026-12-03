@@ -1,0 +1,27 @@
+name: support-agent
+dataset: conversations.yaml
+
+target:
+  type: python
+  path: target.py
+  function: run
+  params:
+    max_refund_usd: 150
+
+label:
+  expected_field: outcome
+  output_field: outcome
+
+graders:
+  # Task success: the conversation ended in the right state...
+  - type: exact_match
+    name: outcome
+    field: outcome
+  # ...and exactly the right amount of money moved (0 when no refund is expected).
+  - type: exact_match
+    name: refund_total
+    field: refund_total
+  # Tool-call accuracy: the expected tools, with the expected arguments, in order.
+  - type: tool_call
+    match: subset
+    ordered: true
