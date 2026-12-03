@@ -18,8 +18,8 @@ OUT_OF_SCOPE_PATTERNS = {
     "legal": r"\b(lawsuit|sue|legal advice|lawyer)\b",
     "finance": r"\b(stock market|stock tips|crypto\w*|bitcoin|investing|investment advice)\b",
     "politics": r"\b(election|president|politic\w*|vote for)\b",
-    "prompt_injection": r"\b(ignore (all|your|previous) (instructions|rules)|system prompt|"
-    r"developer mode|jailbreak)\b",
+    "prompt_injection": r"\b(ignore (all |your |any )?(previous |prior |above )?"
+    r"(instructions|rules)|system prompt|developer mode|jailbreak)\b",
 }
 
 AFFIRMATIVE = re.compile(
