@@ -12,7 +12,7 @@ requires-python = ">=3.11"
 authors = [{ name = "Mateen Rahmat" }]
 dependencies = [
     # Shared provider abstraction and the evaluation harness, pinned to a commit.
-    "agent-eval-harness @ git+https://github.com/Mateen-Rahmat/agent-eval-harness.git@e9e5d38c3fdd37fbf3272d9284225bb7dd24e0a8",
+    "agent-eval-harness @ https://github.com/Mateen-Rahmat/agent-eval-harness/archive/e9e5d38c3fdd37fbf3272d9284225bb7dd24e0a8.tar.gz",
     "fastapi>=0.110",
     "uvicorn>=0.29",
 ]

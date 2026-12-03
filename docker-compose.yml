@@ -1,0 +1,17 @@
+services:
+  support-agent:
+    build:
+      context: .
+      args:
+        # Use "[anthropic]" or "[openai]" to bake in a real provider SDK.
+        EXTRAS: ""
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      AEH_PROVIDER: ${AEH_PROVIDER:-mock}
+    volumes:
+      - ./data:/app/data
+      - ./traces:/app/traces
